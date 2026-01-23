@@ -1,3 +1,4 @@
+import { map } from "zod";
 import { UserModel } from "../models/userModel";
 import { CreateUserSchemaDTO } from "../schemas/userSchema";
 import { comparePassword, hashPassowrd } from "../utils/hash";
@@ -15,7 +16,7 @@ export class UserService {
 
     const hashedPassword = await hashPassowrd(data.password);
 
-    const user = this.userModel.createUser({ ...data, password: hashedPassword });
+    const user = await this.userModel.createUser({ ...data, password: hashedPassword });
 
     return user;
   }
@@ -53,7 +54,18 @@ export class UserService {
   }
 
   async getUserById(userId: string) {
-    const user = this.userModel.getUserById(userId);
-    return user;
+    const user = await this.userModel.getUserById(userId);
+    const allUsers = await this.userModel.getAllUsers();
+
+    if (!user) {
+      throw new Error("Invalid user!");
+    }
+
+    if (user.role == "admin") {
+      return allUsers
+    } else {
+      return user;
+    }
+
   }
 }

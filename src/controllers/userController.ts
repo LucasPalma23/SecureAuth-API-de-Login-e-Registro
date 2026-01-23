@@ -41,19 +41,19 @@ export class UserController {
 		}
 	}
 
-	async getLoggedUser(req: CustomRequest, res: Response) {
+	async getLoggedUserPublic(req: CustomRequest, res: Response) {
 		try {
 			if (!req.userId) {
 				return res.status(401).json({ success: false, error: "Unauthenticated user!" });
 			}
 
-			const user = await this.userService.getUserById(req.userId);
+			const userPublic = await this.userService.getUserById(req.userId);
 
-			if (!user) {
+			if (!userPublic) {
 				return res.status(401).json({ success: false, error: "User not found!" });
 			}
 
-			return res.status(200).json({ success: true, user });
+			return res.status(200).json({ success: true, userPublic });
 		} catch (err) {
 			return res.status(500).json({ success: false, error: err instanceof Error ? err.message : "An internal server error occurred! Please try again later." });
 		}

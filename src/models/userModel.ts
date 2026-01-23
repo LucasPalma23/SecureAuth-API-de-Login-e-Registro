@@ -17,4 +17,8 @@ export class UserModel {
   async getUserById(id: string) {
     return await prisma.user.findUnique({ where: { id } });
   }
+
+  async getAllUsers() {
+    return await prisma.user.findMany();
+  }
 }

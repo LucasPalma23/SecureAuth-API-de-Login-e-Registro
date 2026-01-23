@@ -21,5 +21,6 @@ model User {
   password  String
   blocked   Boolean  @default(false)
   attempts  Int      @default(0)
+  role      String   @default("user")
   createdAt DateTime @default(now())
 }
